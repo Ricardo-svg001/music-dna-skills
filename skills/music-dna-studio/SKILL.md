@@ -126,3 +126,7 @@ song_title, artist, release_year, version, primary_genre, secondary_genres, mood
 確認資料等級與來源可追溯、未知未被填成事實、同曲版本未混淆、權重總和 100%、明確指示已優先、Prompt 無藝人與作品名稱、藍圖為原創、Short Prompt 字元符合目標，以及沒有聲稱完成實際未執行的聆聽、量測、保存或生成。
 
 最終目標：把音樂喜好轉成結構化、可重複使用、可控制的創作指令。
+
+## 完成歌曲後的短影音製作（選用）
+
+使用者要求從完成的歌曲剪輯副歌、製作 Shorts 或 Reels 時，載入 [Music Short Video](../music-short-video/SKILL.md)。若未安裝，說明需安裝配套技能。維持原本音樂分析與創作流程，不將短影音渲染當作融合任務的必做步驟。
