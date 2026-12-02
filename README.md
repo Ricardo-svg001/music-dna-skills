@@ -7,6 +7,22 @@
 | [Song Analysis & Music DNA](skills/song-analysis-music-dna/SKILL.md) | 拆解指定版本的單首歌曲，整理曲風、情緒、節奏、和聲、人聲與編曲，並產出精簡及完整的原創音樂提示詞。 |
 | [Music DNA Studio](skills/music-dna-studio/SKILL.md) | 融合 2–5 首參考歌的不同元素，整理權重、來源與創作藍圖，並依生成結果迭代。建議和單曲分析技能一起安裝。 |
 
+## 作品範例｜那場只有十年的旅行
+
+**A Journey of Only Ten Years · 原創奇幻民謠**
+
+長生的森林妖精與人類旅伴走過山川與四季。多年後，她重返兩人曾刻字的木橋，才明白同行的十年對彼此有多不一樣。
+
+![《那場只有十年的旅行》封面，黑膠唱盤上的森林妖精、旅伴與石橋](examples/ten-year-journey/cover.jpg)
+
+[觀看 38 秒有聲 MV 預覽（MP4）](examples/ten-year-journey/mv-preview.mp4)
+
+**只用一首歌也能開始。** 用 `$song-analysis-music-dna` 分析這段 MV，觀察前奏到首句人聲的情緒與編曲變化，並標出聽得見的線索。分析後，技能可把這些音樂特徵整理成英文提示詞，再交給你選用的音樂生成工具創作新歌。
+
+想融合不同歌曲的元素時，可以帶入 2–5 首參考曲給 `$music-dna-studio`，分別指定民謠敘事、樂器音色或空間感的來源，整理成原創藍圖和英文提示詞。
+
+作品為原創奇幻題材，非任何動畫、漫畫或遊戲的官方作品。封面與 MV 片段供作品展示，技能文件的 MIT 授權不包含這些素材。
+
 ## 安裝
 
 在 Codex 對話輸入：
