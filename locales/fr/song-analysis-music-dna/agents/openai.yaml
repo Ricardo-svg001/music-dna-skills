@@ -1,0 +1,4 @@
+interface:
+  display_name: "Analyse d’un titre et Music DNA"
+  short_description: "Analyser un titre et créer des prompts originaux"
+  default_prompt: "Utilise $song-analysis-music-dna pour analyser cet enregistrement, qualifier les preuves et rédiger deux prompts originaux en anglais."

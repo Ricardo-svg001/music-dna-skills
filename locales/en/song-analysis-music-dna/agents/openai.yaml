@@ -1,0 +1,4 @@
+interface:
+  display_name: "Song Analysis & Music DNA"
+  short_description: "Analyze a song and write original music prompts"
+  default_prompt: "Use $song-analysis-music-dna to analyze this recording, label the evidence, and write two original English music prompts."

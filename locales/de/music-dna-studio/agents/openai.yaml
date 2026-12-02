@@ -1,0 +1,4 @@
+interface:
+  display_name: "Music DNA Studio"
+  short_description: "Aus mehreren Referenzen eigene Musik entwerfen"
+  default_prompt: "Nutze $music-dna-studio, um diese Referenzen nach meinen Gewichten zu verbinden und einen Entwurf mit englischen Prompts zu erstellen."

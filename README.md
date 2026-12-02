@@ -1,5 +1,7 @@
 # Music DNA Skills for Codex
 
+繁體中文 · [English](locales/en/README.md) · [日本語](locales/ja/README.md) · [Français](locales/fr/README.md) · [Deutsch](locales/de/README.md) · [Español](locales/es/README.md)
+
 兩個繁體中文 Codex 技能，從單曲的音樂分析走到多首參考歌的元素融合。分析會標出資料來源及可信程度，生成用提示詞以英文提供。
 
 | 技能 | 適用情境 |
@@ -34,6 +36,8 @@ skills/music-dna-studio
 ```
 
 也可以把 `skills/` 下的兩個技能資料夾各自複製到 `~/.codex/skills/`。如有設定 `CODEX_HOME`，請使用其下的 `skills/`。每個技能的 `SKILL.md` 和 `agents/` 保持在同一個資料夾內。
+
+上方連結可選擇其他語言的技能版本。每個安裝位置只需安裝一種語言，因為各語言共用相同的技能名稱。生成用提示詞仍以英文提供。
 
 ## 使用範例
 

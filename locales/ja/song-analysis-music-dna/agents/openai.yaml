@@ -1,0 +1,4 @@
+interface:
+  display_name: "楽曲分析と Music DNA"
+  short_description: "楽曲を根拠付きで分析し、オリジナル楽曲の英語プロンプトを作る"
+  default_prompt: "$song-analysis-music-dna でこの録音を分析し、根拠を示しながら英語プロンプトを短縮版と詳細版で作ってください。"

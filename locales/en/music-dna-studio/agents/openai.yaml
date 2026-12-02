@@ -1,0 +1,4 @@
+interface:
+  display_name: "Music DNA Studio"
+  short_description: "Blend traits from several songs into an original plan"
+  default_prompt: "Use $music-dna-studio to combine these references with my stated weights and write a creative blueprint and English prompts."

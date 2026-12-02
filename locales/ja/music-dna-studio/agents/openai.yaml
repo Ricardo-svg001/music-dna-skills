@@ -1,0 +1,4 @@
+interface:
+  display_name: "Music DNA Studio"
+  short_description: "複数の参照曲の特徴を組み合わせ、独自の楽曲設計と英語プロンプトを作る"
+  default_prompt: "$music-dna-studio で指定した重みに沿って参照曲を融合し、楽曲の設計案と英語プロンプトを作ってください。"

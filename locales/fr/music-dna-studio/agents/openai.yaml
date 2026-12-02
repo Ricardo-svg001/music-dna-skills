@@ -1,0 +1,4 @@
+interface:
+  display_name: "Music DNA Studio"
+  short_description: "Fusionner plusieurs références dans un plan original"
+  default_prompt: "Utilise $music-dna-studio pour fusionner ces références selon mes poids et rédiger un plan créatif et des prompts en anglais."
