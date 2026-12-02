@@ -1,0 +1,4 @@
+interface:
+  display_name: "Song Analysis & Music DNA v1.1"
+  short_description: "以來源分級拆解歌曲的曲風、節奏、和聲、人聲與編曲，產生原創音樂提示詞"
+  default_prompt: "使用 $song-analysis-music-dna 分析這首歌的指定版本，標註資料等級與來源，提供精簡及完整英文 Prompt。"
