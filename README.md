@@ -2,12 +2,13 @@
 
 繁體中文 · [English](locales/en/README.md) · [日本語](locales/ja/README.md) · [Français](locales/fr/README.md) · [Deutsch](locales/de/README.md) · [Español](locales/es/README.md)
 
-兩個繁體中文 Codex 技能，從單曲的音樂分析走到多首參考歌的元素融合。分析會標出資料來源及可信程度，生成用提示詞以英文提供。
+三個繁體中文 Codex 技能，涵蓋單曲音樂分析、多首參考歌元素融合與短影音製作。分析會標出資料來源及可信程度，生成用提示詞以英文提供。
 
 | 技能 | 適用情境 |
 | --- | --- |
 | [Song Analysis & Music DNA](skills/song-analysis-music-dna/SKILL.md) | 拆解指定版本的單首歌曲，整理曲風、情緒、節奏、和聲、人聲與編曲，並產出精簡及完整的原創音樂提示詞。 |
 | [Music DNA Studio](skills/music-dna-studio/SKILL.md) | 融合 2–5 首參考歌的不同元素，整理權重、來源與創作藍圖，並依生成結果迭代。建議和單曲分析技能一起安裝。 |
+| [Music Short Video](skills/music-short-video/SKILL.md) | 選取歌曲副歌，使用霞鶩文楷 TC 製作獨立 Shorts、Reels、IG 封面與宣傳文案。 |
 
 ## 作品範例｜那場只有十年的旅行
 
@@ -30,14 +31,15 @@
 在 Codex 對話輸入：
 
 ```text
-使用 $skill-installer 從 Ricardo-svg001/music-dna-skills 安裝以下兩個技能：
+使用 $skill-installer 從 Ricardo-svg001/music-dna-skills 安裝以下三個技能：
 skills/song-analysis-music-dna
 skills/music-dna-studio
+skills/music-short-video
 ```
 
-也可以把 `skills/` 下的兩個技能資料夾各自複製到 `~/.codex/skills/`。如有設定 `CODEX_HOME`，請使用其下的 `skills/`。每個技能的 `SKILL.md` 和 `agents/` 保持在同一個資料夾內。
+也可以把 `skills/` 下的三個技能資料夾各自複製到 `~/.codex/skills/`。如有設定 `CODEX_HOME`，請使用其下的 `skills/`。每個技能的 `SKILL.md` 和 `agents/` 保持在同一個資料夾內。
 
-上方連結可選擇其他語言的技能版本。每個安裝位置只需安裝一種語言，因為各語言共用相同的技能名稱。生成用提示詞仍以英文提供。
+上方連結可選擇其他語言的既有音樂分析及融合技能版本；Music Short Video 目前提供繁體中文版。每個安裝位置只需安裝一種語言，因為各語言共用相同的技能名稱。生成用提示詞仍以英文提供。
 
 ## 使用範例
 
@@ -47,6 +49,10 @@ skills/music-dna-studio
 
 ```text
 使用 $music-dna-studio 融合兩首參考歌。第一首占 60%，取木吉他的節奏感。第二首占 40%，取副歌的群唱和聲。請提供元素來源表、創作藍圖和英文提示詞。
+```
+
+```text
+使用 $music-short-video 從我的歌曲選出副歌，製作 YouTube Shorts、Instagram Reels 與 IG 封面。
 ```
 
 音檔量測取決於當前環境的音檔存取和分析工具。技能也可以依使用者提供的資料整理創作方向及提示詞。
