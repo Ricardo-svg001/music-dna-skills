@@ -1,0 +1,4 @@
+interface:
+  display_name: "Music Short Video"
+  short_description: "製作霞鶩文楷 TC 直式 Shorts、Reels、封面與宣傳文案"
+  default_prompt: "使用 $music-short-video 從我的歌曲選出副歌，製作 YouTube Shorts 與 Instagram Reels。"
