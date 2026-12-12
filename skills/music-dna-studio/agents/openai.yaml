@@ -1,4 +1,4 @@
 interface:
-  display_name: "Music DNA Studio v2.0"
-  short_description: "拆解多首參考歌的音樂元素，設計原創融合藍圖、英文音樂提示詞並持續迭代"
-  default_prompt: "使用 $music-dna-studio 分析這些參考歌曲，依指定元素與權重設計原創音樂藍圖及英文 Prompt。"
+  display_name: Music DNA Studio V4.1
+  short_description: 分析歌曲與詞格、融合曲風、逐句驗收華語歌詞並產出編曲提示與交稿報告。
+  default_prompt: 用 $music-dna-studio 分析歌曲、製作生成提示詞，選定最終音檔後接到 MV。

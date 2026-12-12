@@ -1,0 +1,70 @@
+{
+  "mode": "full",
+  "source": "原創示範《夜車》，以內建詞格 #5 作比較",
+  "audio": "未提供，僅文字分析",
+  "dna": "參考段落以較短的第四句收束",
+  "evidence": "詞格庫第 5 筆，第四句由 12 字縮至 8 字",
+  "reference_id": 5,
+  "observation": "參考段三長一短，末句回韻。示範改用四個短句，僅偶句必押。",
+  "plan": "兩段主歌，同格換韻，從送別唱到回家。",
+  "order": [
+    "主歌",
+    "主歌"
+  ],
+  "forms": {
+    "主歌": {
+      "lengths": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "pattern": "XAXA"
+    }
+  },
+  "verses": [
+    {
+      "type": "主歌",
+      "lines": [
+        "你把手放下",
+        "車窗起了霜",
+        "我在玻璃上",
+        "畫一扇天窗"
+      ],
+      "rhymes": {
+        "A": [
+          "uang",
+          "iang"
+        ]
+      },
+      "readings": {
+        "2": "uang",
+        "4": "uang"
+      }
+    },
+    {
+      "type": "主歌",
+      "lines": [
+        "晨霧還沒散",
+        "小巷長滿苔",
+        "我才剛敲門",
+        "你就跑出來"
+      ],
+      "rhymes": {
+        "A": [
+          "ai"
+        ]
+      },
+      "readings": {
+        "2": "ai",
+        "4": "ai"
+      }
+    }
+  ],
+  "review": "兩段偶句分別押霜、窗和苔、來。待配曲試唱。",
+  "arrangement": "鋼琴起句，木吉他回答，大提琴接尾音。",
+  "full_prompt": "Mandarin acoustic ballad, intimate clear lead, sparse piano, acoustic guitar answers the piano, cello closes the interlude.",
+  "short_prompt": "Intimate Mandarin ballad, piano, acoustic guitar, cello.",
+  "exclude": "Heavy vocal reverb, metallic vocals",
+  "direction": "Two short verses about departure and returning home."
+}
