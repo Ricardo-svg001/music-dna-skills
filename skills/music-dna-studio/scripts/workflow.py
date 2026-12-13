@@ -37,6 +37,21 @@ def check_form(form):
         require(pattern.count(mark) >= 2, f"{mark} 只有一個位置，請補配對或改 X")
 
 
+def check_reference(form):
+    if "template_id" not in form:
+        return
+    index = form["template_id"]
+    catalog = load_forms()
+    require(type(index) is int and 1 <= index <= len(catalog), "找不到指定段落範本")
+    template = catalog[index - 1]
+    require(form["lengths"] == template["lengths"], f"第 {index} 筆範本的句數或字數不符")
+    if template["pattern"] != form["pattern"]:
+        fields(form, "rhyme_reason")
+    roles = form.get("roles", template["roles"])
+    require(isinstance(roles, list) and len(roles) == template["lines"]
+            and all(isinstance(role, str) and role.strip() for role in roles), "每句須有一個寫作功能")
+
+
 def verify(job):
     mode = job.get("mode")
     require(mode in MODES, "mode 可選 analysis / prompt / lyrics / full")
@@ -60,6 +75,7 @@ def verify(job):
                 require(type(form_id) is int and 1 <= form_id <= len(forms), "查無詞格編號")
                 form = forms[form_id - 1]
                 detail = f"已讀 #{form_id} {form['title']} {form['section']} {form['lengths']} {form['pattern']}"
+                detail += f" {form['syntax']} · {form['density']} · {' → '.join(form['roles'])}"
         elif number == 4:
             fields(job, "plan")
             detail = job["plan"]
@@ -71,6 +87,7 @@ def verify(job):
                     and set(order) == set(forms), "order 必須按順序列出所有計畫段落，重複段也要列出")
             for form in forms.values():
                 check_form(form)
+                check_reference(form)
             detail = " → ".join(order)
         elif number == 6:
             verses = job.get("verses")
@@ -153,7 +170,7 @@ def run(path):
         count = db.execute("SELECT COUNT(*) FROM checks WHERE passed=0 AND id > "
                            "(SELECT COALESCE(MAX(id),0) FROM checks WHERE passed=1)").fetchone()[0]
         rejected = db.execute("SELECT COUNT(*) FROM checks WHERE passed=0").fetchone()[0]
-    print(f"Music DNA 4.1 · {job['mode']} · {digest[:12]} · 累計退回 {rejected} 次")
+    print(f"Music DNA 4.2 · {job['mode']} · {digest[:12]} · 累計退回 {rejected} 次")
     print(*report, sep="\n")
     if passed:
         print("適用欄位與格式通過，來源、讀音和聽感仍由填報者核對。")

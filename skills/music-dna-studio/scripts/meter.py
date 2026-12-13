@@ -15,6 +15,8 @@ def load_forms():
         if (lengths != form["lengths"] or
                 not len(lengths) == form["lines"] == len(form["pattern"]) == len(form["finals"].split())):
             raise ValueError(form["title"] + form["section"])
+        if len(form["roles"]) != len(lengths) or not form["syntax"] or not form["density"]:
+            raise ValueError(f"詞格註記不完整：{form['title']} {form['section']}")
         forms.append(form)
     return forms
 
@@ -53,6 +55,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--query", default="")
     parser.add_argument("--id", type=int)
+    parser.add_argument("--density", help="密韻、隔句韻、疏韻、自由或混合韻位")
+    parser.add_argument("--role", help="搜尋逐句功能，例如反轉、等待")
+    parser.add_argument("--syntax", help="搜尋句法，例如排比、復沓")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--lengths")
     parser.add_argument("--pattern")
@@ -80,8 +85,14 @@ def main():
     else:
         for index, form in enumerate(forms, 1):
             name = " ".join(form[key] for key in ("artist", "title", "section"))
+            if args.density and args.density != form["density"]:
+                continue
+            if args.role and not any(args.role in role for role in form["roles"]):
+                continue
+            if args.syntax and args.syntax not in form["syntax"]:
+                continue
             if args.query in name:
-                print(index, name, form["lengths"], form["pattern"])
+                print(index, name, form["lengths"], form["pattern"], form["syntax"], form["density"])
 
 
 if __name__ == "__main__":

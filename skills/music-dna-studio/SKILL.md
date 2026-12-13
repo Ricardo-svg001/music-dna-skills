@@ -3,9 +3,9 @@ name: music-dna-studio
 description: 分析歌曲、提取華語主副歌詞格、指定韻位填詞、逐句校驗、退稿修正與交稿報告、融合音樂風格、創作獨立歌詞與 Suno、Sonus、Udio 提示詞。適用於 Music DNA、降低 AI 味的人聲與混音設計、情緒型 Future Bass 的副歌與 Drop 編排，以及 WAV 定稿後的音樂 MV 製作。
 license: MIT
 metadata:
-  version: "4.1"
+  version: "4.2"
 ---
-# Music DNA Studio V4.1
+# Music DNA Studio V4.2
 
 ## 執行入口
 
@@ -80,6 +80,10 @@ Emotional future bass, intimate Mandarin lead over a sparse verse, clear diction
 ```
 
 ## 6. 歌詞創作
+
+先確認參考作品身分。使用者指名 YouTube 時以頻道、影片 ID 和版本核對。遇同名個人稿，依指定來源分析；來源仍不明才詢問。〈我們停損吧〉豪享音樂版為 OqVdomheXpk，資料庫 #17–30。僅有轉錄就只分析文字，音樂建議另列。
+
+填詞前依第 2 步定格，再讀所選記錄的 syntax、density、roles。用具體場景填每句的功能。給同旋律第二段換場景、動作與結果，保留同位置的轉折。指定原格時把 template_id 寫進各段 forms；改押韻位置時記 rhyme_reason。參照 [詞格指南](references/meter.md) 的改稿方法，先核句式再驗韻。
 
 分析華語歌詞、選詞格或填詞時先讀 [詞格指南](references/meter.md)，再按歌曲或段落查 [詞格資料庫](references/mandarin.jsonl)。按以下順序執行。
 

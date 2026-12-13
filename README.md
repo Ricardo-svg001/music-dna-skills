@@ -7,10 +7,10 @@
 | 技能 | 適用情境 |
 | --- | --- |
 | [Song Analysis & Music DNA](skills/song-analysis-music-dna/SKILL.md) | 拆解指定版本的單首歌曲，整理曲風、情緒、節奏、和聲、人聲與編曲，並產出精簡及完整的原創音樂提示詞。 |
-| [Music DNA Studio V4.1](skills/music-dna-studio/SKILL.md) | 從參考曲提取詞格、依指定韻位填詞、檢查重複段落與交稿內容。支援 2–5 首歌的元素融合和生成後修訂。 |
+| [Music DNA Studio V4.2](skills/music-dna-studio/SKILL.md) | 從參考曲提取詞格、依指定韻位填詞、檢查重複段落與交稿內容。支援 2–5 首歌的元素融合和生成後修訂。 |
 | [Music Short Video](skills/music-short-video/SKILL.md) | 選取歌曲副歌，使用霞鶩文楷 TC 製作獨立 Shorts、Reels、IG 封面與宣傳文案。 |
 
-## Music DNA Studio V4.1 ｜ 先定詞格，再填詞
+## Music DNA Studio V4.2 ｜ 先定詞格，再填詞
 
 例如要寫一首關於末班車的歌，可以直接對 Codex 說
 
@@ -33,9 +33,19 @@
 
 ### 詞格怎麼用
 
-[華語詞格庫](skills/music-dna-studio/references/mandarin.jsonl) 收錄五月天〈倔強〉〈知足〉、林俊傑〈江南〉〈她說〉、周杰倫〈晴天〉〈青花瓷〉共 16 組文字段落。各筆附原始頁面、分句方法、句尾韻母與新作建議。歌詞文字可用來研究句式，實際旋律、重拍和延音須依可分析的音檔確認。
+[華語詞格庫](skills/music-dna-studio/references/mandarin.jsonl) 收錄五月天〈倔強〉〈知足〉、林俊傑〈江南〉〈她說〉、周杰倫〈晴天〉〈青花瓷〉及豪享音樂 [〈我們停損吧〉](https://www.youtube.com/watch?v=OqVdomheXpk)，共 7 首、30 組文字段落。各筆附原始頁面、分句方法、句尾韻母與新作建議。歌詞文字可用來研究句式，實際旋律、重拍和延音須依可分析的音檔確認。
 
 以第 5 筆為例，四句分別為 12、12、12、8 字。建議格 `AAXA` 指第 1、2、4 句同韻，第 3 句自由。同類段落沿用同一組字數與韻位，第二段可以更換整組韻部。[詞格指南](skills/music-dna-studio/references/meter.md)
+
+### 依句法與情節選格
+
+V4.2 為 30 筆詞格加上句法、建議押韻密度和每句的寫作功能。第 17–30 筆對應豪享音樂的 YouTube 版，依[公開轉錄](https://blog.longwin.com.tw/2026/11/video-taiwan-stock-crash-joke-song-2026/)分句，尾聲後的口白另計。六組副歌各有兩句五字、六句七字。可以保留句型，把密韻改為只押偶句。
+
+```text
+用 $music-dna-studio 套用第 20 筆副歌詞格，改寫成搬家的故事。第 3 句寫承諾，第 4 句用動作推翻承諾。只押偶句，附字數和尾韻檢查。
+```
+
+在技能目錄用 `python3 scripts/meter.py --query 我們停損吧 --syntax 復沓 --role 反轉 --density 密韻` 查詢，或用 `--id 20` 查看逐句設計。套用時將 `template_id` 寫在對應的 forms 項目。驗收會核對原格字數，改韻位需補 `rhyme_reason`，自訂的 `roles` 須逐句對齊。文字效果由創作者覆核。
 
 ### 如何確認有執行驗收
 
@@ -84,7 +94,7 @@ skills/music-short-video
 
 也可以把 `skills/` 下的三個技能資料夾各自複製到 `~/.codex/skills/`。如有設定 `CODEX_HOME`，請使用其下的 `skills/`。更新舊版時請保留完整技能目錄，包括 `scripts/`、`references/`、`templates/` 和 `workflows/`。
 
-V4.1 適用於繁體中文主目錄。上方連結可選擇其他語言的既有音樂分析及融合技能版本；Music Short Video 目前提供繁體中文版。每個安裝位置只需安裝一種語言，因為各語言共用相同的技能名稱。生成用提示詞仍以英文提供。
+V4.2 適用於繁體中文主目錄。上方連結可選擇其他語言的既有音樂分析及融合技能版本；Music Short Video 目前提供繁體中文版。每個安裝位置只需安裝一種語言，因為各語言共用相同的技能名稱。生成用提示詞仍以英文提供。
 
 ## 使用範例
 

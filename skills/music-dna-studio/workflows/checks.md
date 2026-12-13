@@ -1,4 +1,4 @@
-# V4.1 執行與退稿
+# V4.2 執行與退稿
 
 先選符合使用者委託的範圍，記下適用階段。每完成一階段就保留對應成果，按下列順序填寫任務 JSON。可在尚未完成時先跑驗收，定位第一個缺漏。每首歌使用工作區內獨立的任務檔，修訂沿用同一路徑。以 templates/job.json 作格式範例，從空物件填本次資料，勿沿用示範值。所有欄位記錄成果及可查證依據。
 
@@ -14,6 +14,7 @@
 3. 先讀詞格指南，再用 python3 scripts/meter.py --query 歌名 查詢。reference_id 填採用的庫內編號，observation 記述句數、各句字數、韻位及差異。自訂格、庫外歌、缺詞或器樂時用 null，填 custom_reason 解釋理由。缺資料須在報告列明。
 4. plan 填原創故事、情緒與編曲方向。使用者要求先看分析時先以 analysis 交付，確認後再展開。
 5. 在寫詞前填 order 和 forms。每個段名對應一套 lengths 與 pattern。主歌一、主歌二都用「主歌」，在 order 重複兩次。不得為遷就草稿拆名、放寬字數或撤掉韻位。確需變奏時先說明。
+   套庫內詞格時，每個 forms 項目填 template_id（從 1 起算），另保留 lengths 與 pattern。例如 {"template_id":20,"lengths":[5,5,7,7,7,7,7,7],"pattern":"XAXAXAXA","rhyme_reason":"偶句收韻，奇句保留動作"}。程式會比對庫內句長，變更韻位需交代理由。可用 roles 陣列逐句自訂功能，未填沿用範本。reference_id 用於來源分析，template_id 用於實際套格。既有自訂任務可省略 template_id。語意是否達成需另核對。
 6. verses 逐段填 type、lines。每行一句。先依國語語境核對必押尾字，rhymes 為預選的各組准用韻母，readings 以一開始的句號為鍵記錄拼音韻母。例「海」填 ai。X 可省。整段換韻只改該段韻部與實際讀音。純外語依該語言韻律人工核對，另用 prompt 檢查配器提示，註明外語詞未機驗。
 7. review 記錄人工核對的尾字、語意、停頓和待試唱項目。執行 python3 scripts/workflow.py <任務檔路徑>。工具逐階段檢查，遇到第一個不合格階段就退回。修正後重新核對讀音並重跑。連續三個不同版本退回，說明未過項目與衝突，停止盲目重試。相鄰相同輸入重跑不增加次數。
 8. arrangement 記錄間奏位置、各樂器交接和回到人聲的方式。填 full_prompt、short_prompt、exclude、direction，器樂的 direction 註明 instrumental。完整任務補齊後再驗收。若只剩第 8 階段缺資料，可直接在交稿前一次跑完，避免把半成品計成退稿。
